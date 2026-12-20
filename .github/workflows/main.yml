@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUNDILINK - Find Trusted Fundi</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f6;color:#24332f}
+header{background:#075b46;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:7px 0 0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#064735;padding:12px}
+nav button{background:white;color:#075b46;border:0;padding:10px 16px;border-radius:6px;font-weight:bold;cursor:pointer}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 9px #00000010}
+h2{color:#075b46}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccd7d2;border-radius:6px}
+.btn{background:#087b5c;color:white;border:0;padding:12px 18px;border-radius:6px;cursor:pointer;font-weight:bold}
+.btn:hover{background:#064735}
+.fundi{border:1px solid #dce6e1;padding:15px;border-radius:9px;margin:12px 0}
+.badge{background:#e0f3e9;color:#075b46;padding:5px 9px;border-radius:20px;font-size:12px}
+section{display:none}
+section.active{display:block}
+footer{text-align:center;background:#064735;color:white;padding:20px;margin-top:30px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>FUNDILINK</h1>
+<p>Find trusted professionals. Get work done. Grow your business.</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('find')">Find Fundi</button>
+<button onclick="showPage('post')">Post a Job</button>
+<button onclick="showPage('register')">Join as Fundi</button>
+<button onclick="showPage('jobs')">My Jobs</button>
+</nav>
+
+<div class="container">
+
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome to FUNDILINK</h2>
+<p>FUNDILINK connects customers directly with skilled and experienced service providers.</p>
+<p>Find professionals for construction, plumbing, electrical work, painting, carpentry, repairs and many other services.</p>
+<button class="btn" onclick="showPage('find')">Find a Fundi</button>
+<button class="btn" onclick="showPage('post')">Post a Job</button>
+</div>
+
+<div class="card">
+<h2>How FUNDILINK Works</h2>
+<p>1. Describe the service you need.</p>
+<p>2. Find suitable professionals.</p>
+<p>3. Receive and compare quotations.</p>
+<p>4. Choose your preferred fundi.</p>
+<p>5. Complete the work and leave a review.</p>
+</div>
+</section>
+
+<section id="find">
+<div class="card">
+<h2>Find a Fundi</h2>
+<label>Choose service</label>
+<select id="searchService">
+<option value="">All services</option>
+<option>Plumber</option>
+<option>Electrician</option>
+<option>Builder</option>
+<option>Carpenter</option>
+<option>Painter</option>
+<option>Welder</option>
+<option>Roofer</option>
+<option>Mechanic</option>
+<option>Refrigeration Technician</option>
+</select>
+
+<label>Location</label>
+<input id="searchLocation" placeholder="Example: Dar es Salaam, Mzenga">
+
+<button class="btn" onclick="searchFundi()">Search Professionals</button>
+<div id="searchResults"></div>
+</div>
+</section>
+
+<section id="post">
+<div class="card">
+<h2>Post a Job</h2>
+<p>Describe the work you need done. Professionals can contact you with quotations.</p>
+
+<form id="jobForm">
+<label>Your name</label>
+<input id="customerName" required placeholder="Enter your name">
+
+<label>Phone number</label>
+<input id="customerPhone" required placeholder="Enter phone number">
+
+<label>Service required</label>
+<select id="jobService" required>
+<option value="">Select service</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>Building and construction</option>
+<option>Carpentry</option>
+<option>Painting</option>
+<option>Roofing</option>
+<option>Welding</option>
+<option>Other</option>
+</select>
+
+<label>Location</label>
+<input id="jobLocation" required placeholder="Where is the work located?">
+
+<label>Describe the job</label>
+<textarea id="jobDescription" rows="4" required placeholder="Explain the work you need done"></textarea>
+
+<label>Estimated budget (TZS)</label>
+<input id="jobBudget" type="number" placeholder="Optional">
+
+<button class="btn" type="submit">Submit Job</button>
+</form>
+</div>
+</section>
+
+<section id="register">
+<div class="card">
+<h2>Register as a Fundi</h2>
+<p>Join FUNDILINK and connect with customers looking for your skills.</p>
+
+<form id="fundiForm">
+<label>Full name</label>
+<input id="fundiName" required>
+
+<label>Phone number</label>
+<input id="fundiPhone" required>
+
+<label>Your profession</label>
+<select id="fundiSkill" required>
+<option value="">Select profession</option>
+<option>Plumber</option>
+<option>Electrician</option>
+<option>Builder</option>
+<option>Carpenter</option>
+<option>Painter</option>
+<option>Welder</option>
+<option>Roofer</option>
+<option>Mechanic</option>
+</select>
+
+<label>Location</label>
+<input id="fundiLocation" required placeholder="Your working area">
+
+<label>Years of experience</label>
+<input id="fundiExperience" type="number" min="0">
+
+<label>Short description of your experience</label>
+<textarea id="fundiAbout" rows="3"></textarea>
+
+<button class="btn" type="submit">Register</button>
+</form>
+</div>
+</section>
+
+<section id="jobs">
+<div class="card">
+<h2>Job Management</h2>
+<p>Jobs submitted on this device will appear below.</p>
+<div id="jobList"></div>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>FUNDILINK © 2026</p>
+<p>Connecting skills with opportunities.</p>
+</footer>
+
+<script>
+function showPage(page){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+if(page==="jobs") displayJobs();
+}
+
+function getData(key){
+return JSON.parse(localStorage.getItem(key)||"[]");
+}
+
+function saveData(key,data){
+localStorage.setItem(key,JSON.stringify(data));
+}
+
+document.getElementById("jobForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let jobs=getData("fundilink_jobs");
+
+jobs.push({
+name:customerName.value,
+phone:customerPhone.value,
+service:jobService.value,
+location:jobLocation.value,
+description:jobDescription.value,
+budget:jobBudget.value,
+status:"Open",
+date:new Date().toLocaleDateString()
+});
+
+saveData("fundilink_jobs",jobs);
+alert("Your job has been saved successfully.");
+this.reset();
+showPage("jobs");
+});
+
+document.getElementById("fundiForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let fundis=getData("fundilink_fundis");
+
+fundis.push({
+name:fundiName.value,
+phone:fundiPhone.value,
+skill:fundiSkill.value,
+location:fundiLocation.value,
+experience:fundiExperience.value,
+about:fundiAbout.value
+});
+
+saveData("fundilink_fundis",fundis);
+alert("Your registration has been saved.");
+this.reset();
+showPage("find");
+});
+
+function searchFundi(){
+let skill=document.getElementById("searchService").value.toLowerCase();
+let location=document.getElementById("searchLocation").value.toLowerCase();
+
+let fundis=getData("fundilink_fundis");
+
+let results=fundis.filter(f=>
+(!skill||f.skill.toLowerCase().includes(skill)) &&
+(!location||f.location.toLowerCase().includes(location))
+);
+
+let output=document.getElementById("searchResults");
+
+if(results.length===0){
+output.innerHTML="<p>No matching fundi found in the demo database yet.</p>";
+return;
+}
+
+output.innerHTML=results.map(f=>`
+<div class="fundi">
+<h3>${escapeHTML(f.name)}</h3>
+<span class="badge">${escapeHTML(f.skill)}</span>
+<p>Location: ${escapeHTML(f.location)}</p>
+<p>Experience: ${escapeHTML(f.experience||"Not specified")} years</p>
+<p>${escapeHTML(f.about||"")}</p>
+<a href="tel:${escapeHTML(f.phone)}">
+<button class="btn">Contact Fundi</button>
+</a>
+</div>
+`).join("");
+}
+
+function displayJobs(){
+let jobs=getData("fundilink_jobs");
+let output=document.getElementById("jobList");
+
+if(jobs.length===0){
+output.innerHTML="<p>No jobs have been posted yet.</p>";
+return;
+}
+
+output.innerHTML=jobs.map(j=>`
+<div class="fundi">
+<h3>${escapeHTML(j.service)}</h3>
+<p>${escapeHTML(j.description)}</p>
+<p>Location: ${escapeHTML(j.location)}</p>
+<p>Budget: ${escapeHTML(j.budget||"Not specified")} TZS</p>
+<p>Status: ${escapeHTML(j.status)}</p>
+<p>Date: ${escapeHTML(j.date)}</p>
+</div>
+`).join("");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+</script>
+
+</body>
+</html>
