@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f52"><title>FUNDILINK — Find. Hire. Build. Grow.</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">F</span><span>FUNDI<span class="green">LINK</span><small>FIND · HIRE · BUILD · GROW</small></span></a>
+  <div class="top-actions"><span class="market-badge">🇹🇿 Tanzania launch</span><select id="language" aria-label="Language"><option value="en">English</option><option value="sw">Kiswahili</option></select><select id="role" aria-label="Choose workspace"><option value="customer">Customer</option><option value="fundi">Fundi</option><option value="admin">Administrator</option></select></div>
+</header>
+<main>
+<section class="hero">
+ <div><span class="eyebrow">YOUR SERVICES, CONNECTED</span><h1>Find trusted skills.<br><em>Get things done.</em></h1><p>Discover local professionals, request competitive quotations, book services and manage projects in one place.</p>
+ <div class="searchbar"><input id="search" placeholder="Search plumber, electrician, roofing..." aria-label="Search professionals"><button class="btn primary" id="searchBtn">Find a fundi</button></div>
+ <div class="hero-links"><button class="text-btn" data-open="jobModal">＋ Post a job</button><span>·</span><a href="#how">How it works</a></div></div>
+ <div class="hero-panel"><div class="hero-panel-top"><span class="live-dot"></span> MARKETPLACE OVERVIEW <span class="demo-tag">DEMO DATA</span></div><div class="hero-number">12 <small>service categories</small></div><div class="hero-stats"><div><b>6</b><small>sample fundi</small></div><div><b>3</b><small>sample suppliers</small></div><div><b>3</b><small>market tools</small></div></div><div class="trust-line">✓ Profiles · Jobs · Quotes · Bookings · Payments</div></div>
+</section>
+
+<section class="section" id="services"><div class="section-head"><div><span class="eyebrow">EXPLORE THE MARKETPLACE</span><h2>What service do you need?</h2></div><button class="soft-btn" id="allCategories">View all services</button></div><div class="category-grid" id="categories"></div></section>
+
+<section class="section light" id="professionals"><div class="section-head"><div><span class="eyebrow">PROFESSIONAL NETWORK</span><h2>Find a professional</h2><p class="sub">Compare skills, service areas, experience and ratings.</p></div><span class="demo-tag">Illustrative profiles</span></div><div class="filter-row"><select id="categoryFilter"><option value="">All categories</option></select><select id="areaFilter"><option value="">All service areas</option><option>Kibaha</option><option>Mlandizi</option><option>Dar es Salaam</option><option>Pwani</option></select><select id="sortFilter"><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="experience">Most experienced</option></select></div><div class="professional-grid" id="professionals"></div></section>
+
+<section class="section" id="how"><div class="section-head"><div><span class="eyebrow">A CLEARER WAY TO HIRE</span><h2>From request to completed work</h2></div></div><div class="steps"><article><span>01</span><h3>Post your job</h3><p>Explain the work, select a service area and add your budget or preferred timing.</p></article><article><span>02</span><h3>Compare quotations</h3><p>Review proposed prices, timelines and professional information before choosing.</p></article><article><span>03</span><h3>Book and complete</h3><p>Agree on the work, track progress and record payment and feedback.</p></article></div></section>
+
+<section class="section light" id="workspace"><div class="section-head"><div><span class="eyebrow">YOUR WORKSPACE</span><h2 id="workspaceTitle">Customer dashboard</h2><p class="sub" id="workspaceSubtitle">Manage your service requests and bookings.</p></div><div class="head-actions"><button class="soft-btn" id="profileAction" hidden>＋ Create fundi profile</button><span class="demo-tag">Local demo workspace</span></div></div>
+ <div class="stats" id="stats"></div>
+ <div class="workspace-grid"><div class="card"><div class="card-head"><h3 id="mainListTitle">Your job requests</h3><button class="soft-btn" data-open="jobModal" id="newJobBtn">＋ New job</button></div><div id="jobsList" class="list"></div></div><div class="card"><div class="card-head"><h3 id="sideListTitle">Recent activity</h3></div><div id="activityList" class="list"></div></div></div>
+</section>
+
+<section class="section" id="suppliers"><div class="section-head"><div><span class="eyebrow">MATERIALS & EQUIPMENT</span><h2>Supplier marketplace</h2><p class="sub">Discover example suppliers for project materials and tools.</p></div><button class="soft-btn" data-open="supplierModal">＋ Add supplier listing</button></div><div class="supplier-grid" id="supplierGrid"></div></section>
+
+<section class="section dark-section"><div><span class="eyebrow">BUILT TO GROW WITH YOU</span><h2>More than finding a fundi.</h2><p>FUNDILINK brings customers, skilled professionals, contractors and suppliers into one connected marketplace.</p></div><div class="feature-pills"><span>Job requests</span><span>Competitive quotes</span><span>Bookings</span><span>Reputation</span><span>Hybrid payments</span><span>Supplier listings</span><span>Business tools</span><span>Global-ready structure</span></div></section>
+</main>
+<footer><b>FUNDILINK</b><span>Connecting people with skilled professionals.</span><span>Version 10.0 · Prototype</span></footer>
+
+<dialog id="jobModal"><form id="jobForm"><div class="modal-head"><div><span class="eyebrow">CUSTOMER REQUEST</span><h2>Post a job</h2></div><button type="button" class="x" data-close="jobModal">×</button></div>
+<label>Job title<input id="jobTitle" required placeholder="e.g. Repair leaking roof"></label><div class="two"><label>Service category<select id="jobCategory" required></select></label><label>Service area<input id="jobArea" required placeholder="e.g. Mlandizi"></label></div>
+<label>Describe the work<textarea id="jobDescription" required minlength="8" placeholder="Describe the work, size, condition and any important details."></textarea></label><div class="two"><label>Budget (TZS, optional)<input id="jobBudget" type="number" min="0" placeholder="150000"></label><label>Preferred timing<select id="jobTiming"><option>As soon as possible</option><option>Within 3 days</option><option>Within a week</option><option>Flexible</option></select></label></div>
+<p class="notice">Prototype only: job data is stored in this browser. No real professionals are notified.</p><button class="btn primary full">Save job request</button></form></dialog>
+
+<dialog id="quoteModal"><form id="quoteForm"><div class="modal-head"><div><span class="eyebrow">PROFESSIONAL RESPONSE</span><h2>Submit quotation</h2></div><button type="button" class="x" data-close="quoteModal">×</button></div><input type="hidden" id="quoteJobId"><label>Quotation amount (TZS)<input id="quoteAmount" type="number" min="1" required></label><label>Work plan and inclusions<textarea id="quoteDescription" required minlength="8" placeholder="Explain labour, materials, exclusions and payment milestones."></textarea></label><label>Estimated duration<select id="quoteDuration"><option>1 day</option><option>2–3 days</option><option>4–7 days</option><option>1–2 weeks</option><option>To be agreed after inspection</option></select></label><button class="btn primary full">Submit quotation</button></form></dialog>
+
+<dialog id="supplierModal"><form id="supplierForm"><div class="modal-head"><div><span class="eyebrow">SUPPLIER MARKETPLACE</span><h2>Add a listing</h2></div><button type="button" class="x" data-close="supplierModal">×</button></div><label>Business name<input id="supplierName" required></label><div class="two"><label>Product category<select id="supplierCategory"><option>Building materials</option><option>Tools & equipment</option><option>Electrical supplies</option><option>Plumbing supplies</option><option>Roofing materials</option></select></label><label>Area<input id="supplierArea" required placeholder="e.g. Kibaha"></label></div><label>Contact phone<input id="supplierPhone" type="tel" required></label><label>Short description<textarea id="supplierDescription" required></textarea></label><button class="btn primary full">Save demo listing</button></form></dialog>
+
+<dialog id="paymentModal"><form id="paymentForm"><div class="modal-head"><div><span class="eyebrow">PAYMENT RECORD</span><h2>Record payment choice</h2></div><button type="button" class="x" data-close="paymentModal">×</button></div><input type="hidden" id="paymentBookingId"><label>Payment route<select id="paymentRoute"><option value="direct">Pay fundi directly</option><option value="platform">Pay through FUNDILINK (simulated)</option></select></label><label>Amount (TZS)<input id="paymentAmount" type="number" min="1" required></label><p class="notice">No money will be moved. Live payments require an authorised payment provider, server-side verification and country-specific compliance.</p><button class="btn primary full">Save payment record</button></form></dialog>
+
+<dialog id="profileModal"><form id="profileForm"><div class="modal-head"><div><span class="eyebrow">PROFESSIONAL PROFILE</span><h2>Create fundi profile</h2></div><button type="button" class="x" data-close="profileModal">×</button></div><label>Professional or business name<input id="profileName" required></label><div class="two"><label>Primary skill<select id="profileSkill"></select></label><label>Service area<input id="profileArea" required></label></div><div class="two"><label>Years of experience<input id="profileYears" type="number" min="0" max="60" value="1"></label><label>Phone number<input id="profilePhone" type="tel" required></label></div><label>About your work<textarea id="profileBio" required></textarea></label><p class="notice">Do not enter identity documents or sensitive personal data in this prototype.</p><button class="btn primary full">Save demo profile</button></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+</body></html>

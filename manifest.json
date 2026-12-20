@@ -1,0 +1,10 @@
+{
+  "name": "FUNDILINK",
+  "short_name": "FUNDILINK",
+  "description": "Global local services marketplace",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#102f52",
+  "icons": []
+}
